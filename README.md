@@ -19,11 +19,10 @@ CargoFlow is a full-stack MERN (MongoDB, Express.js, React.js, Node.js) shipping
 ### 1. Backend
 ```bash
 cd backend
-cp .env.example .env
 npm install
 npm run dev
 ```
-By default in `.env`, `USE_IN_MEMORY_DB=true` is enabled for zero-config local development. Set `USE_IN_MEMORY_DB=false` and provide `MONGODB_URI` to connect to a persistent MongoDB instance.
+Create a local `backend/.env` and configure the backend settings there, including `MONGODB_URI`, `JWT_SECRET`, and `CLIENT_URL`. For zero-config local development, set `USE_IN_MEMORY_DB=true`; set it to `false` and provide `MONGODB_URI` to connect to a persistent MongoDB instance. Do not commit `.env` files.
 
 Default seeded admin credentials (from `.env`):
 - **Email:** `admin@cargoflow.com`
@@ -32,12 +31,11 @@ Default seeded admin credentials (from `.env`):
 ### 2. Frontend
 ```bash
 cd frontend
-cp .env.example .env
 npm install
 npm run dev
 ```
 
-For deployment, set `CLIENT_URL` in the backend environment to the frontend's public URL, and set `VITE_API_URL` and `VITE_SOCKET_URL` in the frontend build environment to the backend's public API and socket URLs. The frontend image URLs (`VITE_SHIPPING_HERO_IMAGE_URL` and `VITE_PORTAL_FEATURE_IMAGE_URL`) are also configurable there.
+Create a local `frontend/.env` and configure `VITE_API_URL`, `VITE_SOCKET_URL`, `VITE_SHIPPING_HERO_IMAGE_URL`, and `VITE_PORTAL_FEATURE_IMAGE_URL`. For deployment, configure these variables in the frontend build environment and set `CLIENT_URL` and `MONGODB_URI` in the backend environment.
 
 ### 3. Run Backend Integration Tests
 ```bash
