@@ -50,8 +50,13 @@ describe('CargoFlow Backend API Integration Tests', () => {
 
     try {
       for (const origin of testOrigins) {
-        const res = await request(app).get('/api/health').set('Origin', origin);
+        const res = await request(app)
+          .options('/api/auth/register')
+          .set('Origin', origin)
+          .set('Access-Control-Request-Method', 'POST')
+          .set('Access-Control-Request-Headers', 'content-type');
         expect(res.headers['access-control-allow-origin']).toBe(origin);
+        expect(res.headers['access-control-allow-methods']).toContain('POST');
       }
 
       const blocked = await request(app)
@@ -114,6 +119,20 @@ describe('CargoFlow Backend API Integration Tests', () => {
         currentLocation: 'Port of LA',
       });
     expect(forbidden.status).toBe(403);
+  });
+
+  it('supports customer and admin portal login endpoints', async () => {
+    const customerLogin = await request(app)
+      .post('/api/auth/customer/login')
+      .send({ email: 'alice@example.com', password: 'Password123' });
+    expect(customerLogin.status).toBe(200);
+    expect(customerLogin.body.data.user.role).toBe('CUSTOMER');
+
+    const adminLogin = await request(app)
+      .post('/api/auth/admin/login')
+      .send({ email: 'admin@cargoflow.com', password: 'Admin@123456' });
+    expect(adminLogin.status).toBe(200);
+    expect(adminLogin.body.data.user.role).toBe('ADMIN');
   });
 
   it('performs container CRUD as admin', async () => {
