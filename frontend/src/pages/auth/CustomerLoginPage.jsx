@@ -67,7 +67,9 @@ export function CustomerLoginPage() {
         <div
           className="absolute inset-0 bg-cover bg-center opacity-20"
           style={{
-            backgroundImage: `url("${import.meta.env.VITE_SHIPPING_HERO_IMAGE_URL}")`,
+            backgroundImage: import.meta.env.VITE_SHIPPING_HERO_IMAGE_URL
+              ? `url("${import.meta.env.VITE_SHIPPING_HERO_IMAGE_URL}")`
+              : undefined,
           }}
         />
         <div className="relative z-10">

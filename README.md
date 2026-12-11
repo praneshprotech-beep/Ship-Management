@@ -22,7 +22,7 @@ cd backend
 npm install
 npm run dev
 ```
-Create a local `backend/.env` and configure the backend settings there, including `MONGODB_URI`, `JWT_SECRET`, and `CLIENT_URL`. For zero-config local development, set `USE_IN_MEMORY_DB=true`; set it to `false` and provide `MONGODB_URI` to connect to a persistent MongoDB instance. Do not commit `.env` files.
+Create a local `backend/.env` and configure the backend settings there, including `MONGODB_URI`, `JWT_SECRET`, and `CLIENT_URL`. `CLIENT_URLS` can contain a comma-separated list of additional allowed frontend origins. For zero-config local development, set `USE_IN_MEMORY_DB=true`; set it to `false` and provide `MONGODB_URI` to connect to a persistent MongoDB instance. Do not commit `.env` files.
 
 Default seeded admin credentials (from `.env`):
 - **Email:** `admin@cargoflow.com`
@@ -35,7 +35,7 @@ npm install
 npm run dev
 ```
 
-Create a local `frontend/.env` and configure `VITE_API_URL`, `VITE_SOCKET_URL`, `VITE_SHIPPING_HERO_IMAGE_URL`, and `VITE_PORTAL_FEATURE_IMAGE_URL`. For deployment, configure these variables in the frontend build environment and set `CLIENT_URL` and `MONGODB_URI` in the backend environment.
+Create a local `frontend/.env` and configure `VITE_API_URL`, `VITE_SOCKET_URL`, `VITE_SHIPPING_HERO_IMAGE_URL`, and `VITE_PORTAL_FEATURE_IMAGE_URL`. Image URLs are optional. For deployment, configure the frontend variables in the frontend build environment and set `CLIENT_URL` or `CLIENT_URLS` (including the exact Vercel origin) and `MONGODB_URI` in the backend environment.
 
 ### 3. Run Backend Integration Tests
 ```bash

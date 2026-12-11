@@ -2,6 +2,7 @@ import request from 'supertest';
 import mongoose from 'mongoose';
 import { MongoMemoryServer } from 'mongodb-memory-server';
 import app from '../src/app.js';
+import { env } from '../src/config/env.js';
 import { User } from '../src/models/User.js';
 
 let mongoServer;
@@ -40,6 +41,26 @@ describe('CargoFlow Backend API Integration Tests', () => {
     const res = await request(app).get('/api/health');
     expect(res.status).toBe(200);
     expect(res.body.success).toBe(true);
+  });
+
+  it('allows configured frontend origins and rejects other origins', async () => {
+    const configuredOrigins = [...env.clientUrls];
+    const testOrigins = ['https://frontend-one.example', 'https://frontend-two.example'];
+    env.clientUrls.splice(0, env.clientUrls.length, ...testOrigins);
+
+    try {
+      for (const origin of testOrigins) {
+        const res = await request(app).get('/api/health').set('Origin', origin);
+        expect(res.headers['access-control-allow-origin']).toBe(origin);
+      }
+
+      const blocked = await request(app)
+        .get('/api/health')
+        .set('Origin', 'https://unlisted.example');
+      expect(blocked.headers['access-control-allow-origin']).toBeUndefined();
+    } finally {
+      env.clientUrls.splice(0, env.clientUrls.length, ...configuredOrigins);
+    }
   });
 
   it('registers a customer and logs in', async () => {

@@ -37,7 +37,9 @@ export function HomePage() {
         <div
           className="absolute inset-0 bg-cover bg-center opacity-25"
           style={{
-            backgroundImage: `url("${import.meta.env.VITE_SHIPPING_HERO_IMAGE_URL}")`,
+            backgroundImage: import.meta.env.VITE_SHIPPING_HERO_IMAGE_URL
+              ? `url("${import.meta.env.VITE_SHIPPING_HERO_IMAGE_URL}")`
+              : undefined,
           }}
         />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 lg:py-32">

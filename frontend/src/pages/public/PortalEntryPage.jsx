@@ -169,7 +169,9 @@ export function PortalEntryPage() {
         <div
           className="absolute inset-0 bg-cover bg-center scale-105"
           style={{
-            backgroundImage: `url("${import.meta.env.VITE_SHIPPING_HERO_IMAGE_URL}")`,
+            backgroundImage: import.meta.env.VITE_SHIPPING_HERO_IMAGE_URL
+              ? `url("${import.meta.env.VITE_SHIPPING_HERO_IMAGE_URL}")`
+              : undefined,
           }}
         />
         <div className="absolute inset-0 bg-gradient-to-r from-[#07111F] via-[#07111F]/85 to-[#07111F]/55" />
@@ -439,12 +441,16 @@ export function PortalEntryPage() {
             </p>
           </div>
           <div className="rounded-2xl overflow-hidden border border-white/10 shadow-xl">
-            <img
-              src={import.meta.env.VITE_PORTAL_FEATURE_IMAGE_URL}
-              alt="International Cargo Port"
-              className="w-full h-64 object-cover"
-              loading="lazy"
-            />
+            {import.meta.env.VITE_PORTAL_FEATURE_IMAGE_URL ? (
+              <img
+                src={import.meta.env.VITE_PORTAL_FEATURE_IMAGE_URL}
+                alt="International Cargo Port"
+                className="w-full h-64 object-cover"
+                loading="lazy"
+              />
+            ) : (
+              <div className="w-full h-64 bg-gradient-to-br from-cyan-900 via-slate-800 to-orange-900" />
+            )}
           </div>
         </div>
       </section>
